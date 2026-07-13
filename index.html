@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!-- เอกสารส่งต่อข้อมูลเรื่องยาผู้ป่วย – รพ.สมเด็จพระยุพราชเดชอุดม -->
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เอกสารส่งต่อข้อมูลเรื่องยาผู้ป่วย</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="page-wrap">
+
+    <header class="app-header no-print">
+      <div class="titles">
+        <h1>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M9 11h6"></path><path d="M9 15h6"></path></svg>
+          เอกสารส่งต่อข้อมูลเรื่องยาผู้ป่วย
+        </h1>
+        <p class="subtitle">กลุ่มงานเภสัชกรรม · โรงพยาบาลสมเด็จพระยุพราชเดชอุดม</p>
+      </div>
+      <div class="app-actions">
+        <button type="button" class="btn btn-ghost" onclick="addDrugRow()">+ เพิ่มแถวยา</button>
+        <button type="button" class="btn btn-ghost" onclick="clearForm()">ล้างฟอร์ม</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">พิมพ์</button>
+      </div>
+    </header>
+
+    <!-- หน้ากระดาษ A4 -->
+    <div class="sheet" id="page">
+    <header class="doc-head">
+      <div class="crest" title="ตราโรงพยาบาลสมเด็จพระยุพราชเดชอุดม"></div>
+      <h1 class="doc-title">เอกสารส่งต่อข้อมูลเรื่องยาผู้ป่วย</h1>
+      <div class="hospital">โรงพยาบาลสมเด็จพระยุพราชเดชอุดม</div>
+      <div class="date-line">
+        วันที่ <span class="fill date-fill" id="fDate" contenteditable="true"></span>
+      </div>
+    </header>
+
+    <section class="intro">
+      <p><strong>เรื่อง</strong>&nbsp;&nbsp;ส่งต่อข้อมูลเรื่องยาของผู้ป่วย</p>
+      <p><strong>เรียน</strong>&nbsp;&nbsp;แพทย์/เภสัชกร/พยาบาลโรงพยาบาล
+        <input id="fHospital" class="fill-input" list="hospitalList" autocomplete="off" placeholder="เลือก/พิมพ์โรงพยาบาล">
+        <datalist id="hospitalList"></datalist></p>
+      <p class="indent">ตามที่โรงพยาบาลสมเด็จพระยุพราชเดชอุดมได้ส่งต่อผู้ป่วยไปรักษาต่อ
+        กลุ่มงานเภสัชกรรมขอแจ้งข้อมูลรายการยาที่ผู้ป่วยต้องบริหารต่อจนครบตามคำสั่งแพทย์</p>
+    </section>
+
+    <section class="patient">
+      <p class="section-no"><strong>1.ข้อมูลทั่วไปของผู้ป่วย</strong>
+        <button type="button" id="btnAddOpt" class="btn-add-opt no-print" onclick="openCrcl()">+ เพิ่มข้อมูล CrCl</button></p>
+      <div class="field-row">
+        <span class="lbl">ชื่อผู้ป่วย</span>
+        <span class="fill fill-grow" contenteditable="true"></span>
+        <span class="lbl">HN</span>
+        <span class="fill fill-sm" contenteditable="true"></span>
+        <span class="lbl">อายุ</span>
+        <span class="fill fill-xs" id="fAge" contenteditable="true"></span>
+        <span class="lbl">ปี</span>
+      </div>
+      <div class="field-row">
+        <span class="lbl">ประวัติ G-6-PD</span>
+        <label class="cbx"><input type="checkbox" data-grp="g6pd" value="ปกติ"> ปกติ</label>
+        <label class="cbx"><input type="checkbox" data-grp="g6pd" value="พร่อง"> พร่อง</label>
+        <span class="lbl gap-l">ประวัติแพ้ยา</span>
+        <label class="cbx"><input type="checkbox" data-grp="allergy" value="ไม่มี"> ไม่มี</label>
+        <label class="cbx"><input type="checkbox" id="allergyHas" data-grp="allergy" value="มี"> มี</label>
+        <span class="fill fill-grow" id="allergyText" data-ph="ระบุยาที่แพ้" contenteditable="true" hidden></span>
+      </div>
+
+      <div id="crclBox" class="crcl-box" hidden>
+        <span class="lbl">เพศ</span>
+        <select id="crclSex" class="crcl-sex">
+          <option value="ชาย">ชาย</option>
+          <option value="หญิง">หญิง</option>
+        </select>
+        <span class="lbl">น้ำหนัก</span>
+        <input id="crclWt" class="fill-input crcl-in" type="number" min="0" inputmode="decimal"><span class="unit">kg</span>
+        <span class="lbl">SCr</span>
+        <input id="crclScr" class="fill-input crcl-in" type="number" min="0" step="0.1" inputmode="decimal"><span class="unit">mg/dL</span>
+        <span class="crcl-eq">= CrCl</span>
+        <b id="crclOut" class="crcl-out">—</b><span class="unit">mL/min</span>
+        <span id="crclDateText" class="crcl-date-text"></span>
+        <input type="date" id="crclDate" class="crcl-date no-print" aria-label="วันที่ CrCl">
+        <span class="opt-del no-print" title="ปิด" onclick="closeCrcl()">×</span>
+      </div>
+    </section>
+
+    <section class="drugs">
+      <p class="section-no"><strong>2.รายการยาที่ต้องบริหารต่อให้ผู้ป่วยจนครบตามคำสั่งแพทย์ ดังนี้</strong></p>
+      <table class="drug-table">
+        <colgroup>
+          <col class="c-drug">
+          <col class="c-dose">
+          <col class="c-dose">
+          <col class="c-qty">
+          <col class="c-qty">
+        </colgroup>
+        <thead>
+          <tr>
+            <th rowspan="2">รายการยา<br>ขนาดยา/การบริหาร</th>
+            <th colspan="2">ข้อมูลวัน-เวลาบริหารยาที่ รพ.เดชอุดม</th>
+            <th rowspan="2">จำนวนที่รพ.<br>ต้นทางจ่ายให้</th>
+            <th rowspan="2">จำนวนที่รพ.<br>ปลายทางต้องจัดหาเพิ่ม</th>
+          </tr>
+          <tr>
+            <th>First Dose</th>
+            <th>Last Dose</th>
+          </tr>
+        </thead>
+        <tbody id="drugBody"><!-- แถวยาใส่ด้วย JS --></tbody>
+      </table>
+    </section>
+
+    <p class="note">*กรุณาแสดงเอกสารนี้ให้ห้องจ่ายยาหรือเจ้าหน้าที่ที่เกี่ยวข้องเพื่อดำเนินการจัดเตรียมยาสำหรับท่านต่อไป*</p>
+
+    <div class="sign-line">
+      ลงชื่อเภสัชกร
+      <input id="fPharmacist" class="fill-input" list="pharmacistList" autocomplete="off" placeholder="เลือก/พิมพ์ชื่อเภสัชกร">
+      <datalist id="pharmacistList"></datalist>
+    </div>
+
+    <footer class="doc-foot">
+      <div class="foot-box">
+        <p>โรงพยาบาลสมเด็จพระยุพราชเดชอุดม&nbsp;&nbsp;โทร.045361133</p>
+        <p>-ในเวลาราชการ สำนักงานเภสัชกรรม กด 196</p>
+        <p>-นอกเวลาราชการ ต่อห้องยาอุบัติเหตุฉุกเฉิน กด 153</p>
+      </div>
+      <div class="foot-box">
+        <p class="cond-head">***เงื่อนไขการจ่ายยาเฉพาะผู้ป่วยใน กรณี Refer ไปบริหารยาฉีดต่อเนื่อง รพ. อื่น***</p>
+        <p>รพ.ลูกข่าย 5 แห่ง ทุกสิทธิการรักษา :</p>
+        <p>1.จ่ายเฉพาะยาที่ไม่มีในโรงพยาบาลที่ส่งต่อ (ตามกรอบ Service Plan)</p>
+        <p class="ind1">1.1 กรณีมียา : ไม่จ่าย</p>
+        <p class="ind1">1.2 กรณีไม่มียา : จ่ายยา 3 วันหรือจ่ายจนถึงวันทำการ</p>
+        <p>2.หาก refer ฉีดยา รพสต.ในเขตอำเภออื่น ให้คนไข้ไปติดต่อ รพช. ตามเขตนั้น</p>
+        <p class="ind1">2.1 กรณีมียา : ไม่จ่าย</p>
+        <p class="ind1">2.2 กรณีไม่มียา : จ่ายยา 3 วันหรือจ่ายจนถึงวันทำการ</p>
+      </div>
+    </footer>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/ui-handler.js"></script>
+  <script src="js/datetime-picker.js"></script>
+  <script src="js/lookup.js"></script>
+</body>
+</html>
