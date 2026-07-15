@@ -86,7 +86,8 @@
     </section>
 
     <section class="drugs">
-      <p class="section-no"><strong>2.รายการยาที่ต้องบริหารต่อให้ผู้ป่วยจนครบตามคำสั่งแพทย์ ดังนี้</strong></p>
+      <p class="section-no"><strong>2.รายการยาที่ต้องบริหารต่อให้ผู้ป่วยจนครบตามคำสั่งแพทย์ ดังนี้</strong>
+        <button type="button" id="btnStock" class="btn-stock no-print">📋 ตรวจยาสำรอง รพ.ปลายทาง</button></p>
       <table class="drug-table">
         <colgroup>
           <col class="c-drug">
@@ -139,9 +140,20 @@
     </div>
   </div>
 
+  <div id="stockModal" class="stock-modal no-print" hidden>
+    <div class="stock-modal-card">
+      <div class="stock-modal-head">
+        <span>ยาสำรอง รพ.ปลายทาง <em>(ประกอบการพิจารณา — ไม่พิมพ์ลงเอกสาร)</em></span>
+        <button type="button" id="stockClose" class="stock-modal-x" aria-label="ปิด">✕</button>
+      </div>
+      <div id="stockPanel" class="stock-modal-body"></div>
+    </div>
+  </div>
+
   <script src="js/config.js"></script>
   <script src="js/ui-handler.js"></script>
   <script src="js/datetime-picker.js"></script>
   <script src="js/lookup.js"></script>
+  <script src="js/refstock.js"></script>
 </body>
 </html>

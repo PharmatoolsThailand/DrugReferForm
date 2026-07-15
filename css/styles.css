@@ -70,6 +70,17 @@ input, textarea, button, select { font-family: 'TH Sarabun New', 'Sarabun', sans
 .intro p, .patient p { margin: 4px 0; }
 .intro .indent { text-indent: 2.5em; }
 .section-no { margin: 14px 0 6px; }
+/* หัวข้อ 2: ชื่อซ้าย + ปุ่มกล่องเปิด popup ชิดขวา (เหนือตาราง) */
+.drugs .section-no { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.drugs .section-no strong { flex: 1; }
+.btn-stock {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+  background: #f0fdfa; border: 1px solid #5eead4; color: #0f766e;
+  border-radius: 8px; padding: 6px 14px; font-size: 14px; font-weight: 600;
+  font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(15,23,42,.08);
+  white-space: nowrap;
+}
+.btn-stock:hover { background: #ccfbf1; border-color: #2dd4bf; }
 
 .field-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; margin: 6px 0; }
 .lbl { white-space: nowrap; }
@@ -150,6 +161,7 @@ input, textarea, button, select { font-family: 'TH Sarabun New', 'Sarabun', sans
 
 .c-dose { width: 80px; }
 .c-qty { width: 64px; }
+.qty-cell { text-align: center; }
 
 /* ช่อง First/Last dose: ปุ่มเดียว (วัน-เวลา) มุมขวา + แสดงผล 2 บรรทัด */
 .dose-cell { position: relative; text-align: center; padding: 3px 4px !important; }
@@ -198,6 +210,38 @@ input, textarea, button, select { font-family: 'TH Sarabun New', 'Sarabun', sans
 .dtp-cancel { border: 1px solid #e2e8f0; background: #fff; color: #475569; border-radius: 8px; padding: 5px 12px; cursor: pointer; font-size: 14px; font-family: inherit; }
 .dtp-ok { border: 0; background: #0f766e; color: #fff; border-radius: 8px; padding: 5px 14px; cursor: pointer; font-size: 14px; font-weight: 600; font-family: inherit; }
 .dtp-ok:hover { background: #115e59; }
+
+/* แผงอ้างอิงยาสำรอง รพ.ปลายทาง — popup modal (ไม่พิมพ์) */
+.stock-modal {
+  position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center;
+  background: rgba(15,23,42,.5); padding: 16px; font-feature-settings: "locl" 0;
+}
+.stock-modal[hidden] { display: none; }
+.stock-modal-card {
+  width: 640px; max-width: 100%; max-height: 86vh; background: #fff; border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.3); display: flex; flex-direction: column; overflow: hidden;
+}
+.stock-modal-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 16px; border-bottom: 1px solid #e2e8f0; font-weight: 700; color: #0f766e; font-size: 16pt;
+}
+.stock-modal-head em { font-style: normal; font-weight: 400; font-size: 12pt; color: #94a3b8; }
+.stock-modal-x { border: 0; background: transparent; font-size: 16px; cursor: pointer; color: #64748b; padding: 2px 8px; border-radius: 6px; }
+.stock-modal-x:hover { background: #f1f5f9; color: #0f172a; }
+.stock-modal-body { overflow: auto; padding: 0 16px 16px; }
+.stock-modal-body > :first-child { margin-top: 12px; }
+.stock-updated { font-size: 12pt; color: #0f766e; font-weight: 700; margin-bottom: 2px; }
+.stock-legend { font-size: 12pt; color: #475569; margin-bottom: 8px; }
+.stock-table { width: 100%; border-collapse: collapse; font-size: 13pt; table-layout: fixed; }
+.stock-table th, .stock-table td { border: 1px solid #94a3b8; padding: 3px 8px; text-align: center; }
+/* box-shadow กันเส้นขอบล่างหัวตารางหายตอน sticky (border-collapse) */
+.stock-table th { background: #e6f5f2; font-weight: 700; position: sticky; top: 0; z-index: 2; box-shadow: 0 1px 0 #94a3b8; }
+.stock-table .stock-drug { text-align: left; width: 42%; }
+.stock-table tbody tr:hover td { background: #eef7f6; }
+.stock-table .stock-group td { background: #d6f2ec; font-weight: 700; color: #0f766e; text-align: left; }
+.stock-table .hl { background: #ccfbf1 !important; }
+.stock-table .yes { color: #0f766e; font-weight: 700; }
+.stock-table .no { color: #94a3b8; }
 
 /* คอลัมน์รายการยา: เลขลำดับอัตโนมัติ + ช่องกรอก + ปุ่มลบลอยขวา */
 .drug-cell { position: relative; padding-right: 22px; }

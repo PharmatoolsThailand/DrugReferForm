@@ -11,8 +11,8 @@ function makeDrugRow() {
     '</td>' +
     doseCell() +
     doseCell() +
-    '<td contenteditable="true"></td>' +
-    '<td contenteditable="true"></td>';
+    '<td class="qty-cell" contenteditable="true"></td>' +
+    '<td class="qty-cell" contenteditable="true"></td>';
   return tr;
 }
 
